@@ -2369,5 +2369,130 @@ try{if(typeof route==="function")route(true)}catch(e){}
 })();
 </script>
 
+<style id="shamel-css">
+.shcard{display:block;width:100%;text-align:right;font:inherit;border:0;cursor:pointer;color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 14px;background:linear-gradient(135deg,#b3151b,#e5282c 60%,#f06a2a);box-shadow:0 6px 18px rgba(215,25,28,.35);line-height:1.7}
+.shcard b{font-size:1.15rem;display:block}.shcard small{display:block;opacity:.95;font-weight:500}
+.shcard .shp2{display:inline-block;margin-top:8px;background:rgba(255,255,255,.22);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+#shp{display:none;position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:14px}
+#shp.open{display:flex}
+.shbox{background:var(--surface,#fff);color:var(--ink,#1a1a1a);border-radius:20px;padding:22px 18px;max-width:420px;width:100%;text-align:center;line-height:1.8;max-height:92vh;overflow:auto}
+.shbox .e{font-size:2.8rem}.shbox h3{margin:4px 0 8px;color:var(--accent,#d7191c)}
+.shbtn{display:block;width:100%;font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px;margin:8px 0;background:var(--accent,#d7191c);color:#fff;cursor:pointer;min-height:48px}
+.shbtn.sec{background:var(--chip,#f2f2f2);color:var(--ink,#1a1a1a)}
+#sh{display:none;position:fixed;inset:0;z-index:100002;background:var(--bg,#fff);color:var(--ink,#1a1a1a);flex-direction:column}
+#sh.open{display:flex}
+.shh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(135deg,#b3151b,#e5282c);color:#fff}
+.shh b{font-size:1rem}.shh button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 12px;background:rgba(255,255,255,.22);color:#fff;cursor:pointer;min-height:40px}
+.shh .t{direction:ltr;font-weight:800}
+.shb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+.shw{max-width:720px;margin:0 auto}
+.shq{border:1px solid var(--line,#e4e4e4);border-radius:16px;padding:14px;margin:10px 0}
+.shq p{margin:0 0 10px;font-weight:700;text-align:left;direction:ltr;white-space:pre-line}
+.sho{display:block;width:100%;text-align:left;direction:ltr;font:inherit;padding:11px 12px;margin:7px 0;border:2px solid var(--line,#e4e4e4);border-radius:12px;background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:46px}
+.sho.on{border-color:var(--accent,#d7191c);background:rgba(215,25,28,.09);font-weight:700}
+.shbar{height:8px;border-radius:99px;background:var(--chip,#f2f2f2);overflow:hidden;margin:6px 0 10px}.shbar i{display:block;height:100%;background:var(--accent,#d7191c)}
+.shdots{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.shdots button{font:inherit;width:34px;height:34px;border-radius:8px;border:1px solid var(--line,#e4e4e4);background:var(--surface,#fff);color:inherit;cursor:pointer}
+.shdots button.a{background:rgba(215,25,28,.15);border-color:var(--accent,#d7191c)}.shdots button.c{outline:2px solid var(--accent,#d7191c)}
+.shnav{display:flex;gap:8px}.shnav .shbtn{margin:8px 0}
+.shbig{font-size:3rem;font-weight:800;color:var(--accent,#d7191c);text-align:center;direction:ltr}
+.shsay{background:var(--chip,#f2f2f2);border-radius:16px;padding:12px 14px;margin:8px 0 14px;line-height:1.9}
+.shrow{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--line,#e4e4e4)}
+.shmiss{border-inline-start:4px solid var(--accent,#d7191c);padding:8px 10px;margin:10px 0;text-align:left;direction:ltr;background:var(--chip,#f2f2f2);border-radius:8px;white-space:pre-line}
+</style>
+<div id="shp" role="dialog" aria-modal="true" aria-label="الامتحان الشامل"><div class="shbox" id="shpb"></div></div>
+<div id="sh" role="dialog" aria-modal="true" aria-label="الامتحان الشامل في المحاسبة"><div class="shh"><b>📝 الشامل: محاسبة</b><span class="t" id="shT">00:00</span><button type="button" data-sh="leave">خروج</button></div><div class="shb" id="shb"></div></div>
+<script id="shamel-js">
+(function(){
+var K="shamel_v1",SUBJ="accounting",N=40,DEADLINE=new Date("2026-12-20T00:00:00").getTime();
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}}
+var P=ld();function sv(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function E(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function isOpen(){return Date.now()<DEADLINE}
+var L8=[1,2,3,4,5,6,7,8].map(function(n){return"sum:acc-"+n});
+function nm(k){try{return SUM[k][0].replace(/^📗\s*/,"")}catch(e){return k}}
+/* ---- بناء الأسئلة من محتوى الموقع ---- */
+function hard(it){var s=it.q,o=it.opts.join(" "),sc=Math.min(s.length/12,10)+(s.match(/\d/g)||[]).length*1.5+(/determine|calculate|total|net income|adjust|entry|balance|how much|what is the|which of the following/i.test(s)?3:0)+Math.min(o.length/40,4)+Math.random()*2;
+if(/arabic term|means|define|stands for/i.test(s))sc-=12;if(it.fix)sc+=3;return sc}
+function lecItems(k){var out=[],g=null;try{g=qbGroups(SUBJ)}catch(e){}
+((window.GQ&&GQ[SUBJ]&&GQ[SUBJ][k])||[]).forEach(function(a){out.push({q:a[0],opts:a.slice(1),ans:a[1],ex:"",fix:0,tag:k})});
+if(g&&g.G[k])g.G[k].forEach(function(n){var a=QZ[SUBJ][n];out.push({q:a[0],opts:a.slice(1),ans:a[1],ex:"",fix:0,tag:k})});return out}
+function pexItems(){var out=[];((window.PEX&&PEX[SUBJ])||[]).forEach(function(e){e.parts.forEach(function(p){p.q.forEach(function(x){if(Array.isArray(x[1])&&typeof x[2]==="number"&&x[1][x[2]]!==undefined)out.push({q:x[0],opts:x[1],ans:x[1][x[2]],ex:x[3]||"",fix:1,tag:"past"})})})});return out}
+function buildExam(){var used={},sel=[];
+function take(arr,n){arr.map(function(i){return[hard(i),i]}).sort(function(a,b){return b[0]-a[0]}).forEach(function(p){if(n>0&&!used[p[1].q]){used[p[1].q]=1;sel.push(p[1]);n--}})}
+take(pexItems(),18);
+L8.forEach(function(k){take(lecItems(k),3)});
+var rest=[];L8.forEach(function(k){rest=rest.concat(lecItems(k))});take(rest,N-sel.length);
+return shf(sel).slice(0,N).map(function(c){return{q:c.q,opts:c.fix?c.opts.slice():shf(c.opts),ans:c.ans,ex:c.ex,tag:c.tag}})}
+/* ---- حالة ---- */
+var S=null,tmr=null;
+function secs(){return S?Math.floor((Date.now()-S.t0)/1000):0}
+function fmt(s){var m=Math.floor(s/60),x=s%60;return(m<10?"0":"")+m+":"+(x<10?"0":"")+x}
+function tick(){var e=document.getElementById("shT");if(e&&S)e.textContent=fmt(secs());if(!isOpen()&&S&&!S.fin){finish(true)}}
+function leftTxt(){var ms=DEADLINE-Date.now();if(ms<=0)return"الامتحان اتقفل";var h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return"مفتوح لحد 12 بالليل (فاضل "+h+" ساعة و"+m+" دقيقة)"}
+/* ---- النافذة اللي بتطلع أول ما يدخل ---- */
+function popup(){var b=document.getElementById("shpb"),h;
+if(P.done){h='<div class="e">✅</div><h3>خلّصت الشامل</h3><p>درجتك '+P.done.sc+' من '+P.done.tot+' ('+P.done.pc+'%)</p><button type="button" class="shbtn" data-sh="res">شوف نتيجتك وأخطاءك</button>'+(isOpen()?'<button type="button" class="shbtn sec" data-sh="new">أعيد الامتحان بأسئلة جديدة</button>':'')+'<button type="button" class="shbtn sec" data-sh="later">تمام</button>'}
+else if(!isOpen()){return}
+else{h='<div class="e">📝</div><h3>الامتحان الشامل في المحاسبة</h3><p>'+N+' سؤال صعب من امتحانات السنين اللي فاتت وكل محاضرات المحاسبة. في الآخر هتشوف درجتك وأخطاءك وتعرف إنت فين.</p><p><small>'+leftTxt()+'</small></p><button type="button" class="shbtn" data-sh="begin">'+(P.prog?"كمّل امتحانك":"ادخل الامتحان دلوقتي")+'</button><button type="button" class="shbtn sec" data-sh="later">لاحقًا</button>'}
+b.innerHTML=h;document.getElementById("shp").classList.add("open")}
+function closeP(){document.getElementById("shp").classList.remove("open")}
+/* ---- الامتحان ---- */
+function showExam(){var o=document.getElementById("sh");o.classList.add("open");document.body.style.overflow="hidden";clearInterval(tmr);tmr=setInterval(tick,1000)}
+function hideExam(){document.getElementById("sh").classList.remove("open");document.body.style.overflow="";clearInterval(tmr)}
+function begin(fresh){closeP();if(P.prog&&!fresh){S=P.prog;S.fin=0}else{S={qs:buildExam(),a:[],i:0,t0:Date.now(),fin:0};P.prog=S;sv()}
+S.v="q";showExam();R()}
+function save(){P.prog=S;sv()}
+function qV(){var q=S.qs[S.i],tot=S.qs.length,ans=S.a.filter(function(x){return x!==undefined&&x!==null}).length;
+var h='<div class="shw"><div style="color:var(--muted,#666)">سؤال '+(S.i+1)+' من '+tot+' · جاوبت '+ans+'</div><div class="shbar"><i style="width:'+Math.round(ans/tot*100)+'%"></i></div><div class="shq"><p>'+E(q.q)+'</p>';
+q.opts.forEach(function(o,i){h+='<button type="button" class="sho'+(S.a[S.i]===i?" on":"")+'" data-sh="pick" data-i="'+i+'">'+E(o)+'</button>'});
+h+='</div><div class="shnav"><button type="button" class="shbtn sec" data-sh="prev"'+(S.i?"":" disabled")+'>→ السابق</button><button type="button" class="shbtn" data-sh="next">'+(S.i+1<tot?"التالي ←":"مراجعة وتسليم")+'</button></div>';
+h+='<div class="shdots">'+S.qs.map(function(_,i){return'<button type="button" data-sh="jump" data-i="'+i+'" class="'+(S.a[i]!==undefined&&S.a[i]!==null?"a ":"")+(i===S.i?"c":"")+'">'+(i+1)+'</button>'}).join("")+'</div><button type="button" class="shbtn sec" data-sh="submit">إنهاء وتسليم الامتحان</button></div>';return h}
+function finish(auto){S.fin=1;var sc=0,miss=[],by={};
+S.qs.forEach(function(q,i){var p=S.a[i],ok=p!==undefined&&p!==null&&q.opts[p]===q.ans,t=q.tag;by[t]=by[t]||{n:0,ok:0};by[t].n++;if(ok){sc++;by[t].ok++}else miss.push({q:q.q,pick:p!==undefined&&p!==null?q.opts[p]:null,ans:q.ans,ex:q.ex,tag:t})});
+var tot=S.qs.length,pc=Math.round(sc/tot*100);
+P.done={sc:sc,tot:tot,pc:pc,time:secs(),miss:miss,by:by,auto:!!auto};P.best=Math.max(P.best||0,pc);P.prog=null;sv();clearInterval(tmr);S.v="res";R()}
+function tagName(t){return t==="past"?"أسئلة امتحانات السنين":nm(t)}
+function resV(){var d=P.done,msg;
+if(d.pc>=85)msg="ممتاز يا بطل 🔥 مستواك عالي جدًا في المحاسبة.";else if(d.pc>=70)msg="كويس جدًا 👏 إنت ماشي صح، ركّز بس على الأخطاء اللي تحت.";else if(d.pc>=50)msg="مستواك متوسط ومعاك فرصة تحسّنه. الأسئلة دي صعبة عن قصد، بص على الأخطاء وهتثبّت بسرعة.";else msg="ولا يهمك يا صاحبي، الأسئلة دي صعبة عن قصد. المهم تعرف نقط ضعفك دلوقتي وتصلحها، ولسه فيه وقت.";
+var weak=Object.keys(d.by).map(function(t){return[t,d.by[t]]}).sort(function(a,b){return(a[1].ok/a[1].n)-(b[1].ok/b[1].n)});
+var h='<div class="shw"><div style="text-align:center;font-size:2.4rem">'+(d.pc>=70?"🏆":"💪")+'</div><div class="shbig">'+d.sc+' / '+d.tot+'</div><div style="text-align:center;font-weight:800">'+d.pc+'% · وقتك '+fmt(d.time)+'</div><div class="shsay">'+msg+(d.auto?'<br><small>الامتحان اتقفل الساعة 12 فاتسلّمت إجاباتك كده.</small>':'')+'</div>';
+h+='<h3>أداءك في كل جزء</h3>'+weak.map(function(w){return'<div class="shrow"><span>'+E(tagName(w[0]))+'</span><b>'+w[1].ok+' من '+w[1].n+'</b></div>'}).join("");
+h+='<h3 style="margin-top:18px">أخطاؤك ('+d.miss.length+')</h3>'+(d.miss.length?d.miss.map(function(m){return'<div class="shmiss"><div>'+E(m.q)+'</div><div style="color:var(--accent,#d7191c)">'+(m.pick===null?"❌ ما جاوبتش":"❌ إجابتك: "+E(m.pick))+'</div><b>✅ الصح: '+E(m.ans)+'</b>'+(m.ex?'<div><small>'+E(m.ex)+'</small></div>':'')+'<div><small>'+E(tagName(m.tag))+'</small></div></div>'}).join(""):'<div class="shsay">مفيش ولا غلطة! 🎉</div>');
+h+='<button type="button" class="shbtn" data-sh="layali">🌙 راجع نقط ضعفك في نظام ليالي المحاسبة</button>'+(isOpen()?'<button type="button" class="shbtn sec" data-sh="new">أعيد الامتحان بأسئلة جديدة</button>':'')+'<button type="button" class="shbtn sec" data-sh="leave">خروج</button></div>';return h}
+function subV(){var un=S.qs.length-S.a.filter(function(x){return x!==undefined&&x!==null}).length;return'<div class="shw"><div class="shsay">'+(un?"لسه فيه "+un+" سؤال ما جاوبتش عليهم. تقدر ترجع تجاوبهم، أو تسلّم كده.":"جاوبت على كل الأسئلة. جاهز تسلّم؟")+'</div><button type="button" class="shbtn" data-sh="final">تسليم الامتحان وشوف الدرجة</button><button type="button" class="shbtn sec" data-sh="back">أرجع أراجع</button></div>'}
+function R(){var b=document.getElementById("shb");b.innerHTML=S.v==="q"?qV():S.v==="sub"?subV():resV();b.scrollTop=0;tick()}
+document.addEventListener("click",function(e){var o=e.target.closest("[data-shopen]");if(o){e.preventDefault();popup();return}
+var a=e.target.closest("#shp [data-sh],#sh [data-sh]");if(!a)return;e.stopPropagation();var k=a.getAttribute("data-sh");
+if(k==="later"){closeP();try{sessionStorage.setItem("shl","1")}catch(x){}return}
+if(k==="begin")return begin(false);
+if(k==="new"){P.done=null;P.prog=null;sv();return begin(true)}
+if(k==="res"){closeP();S={v:"res",qs:[],a:[]};showExam();clearInterval(tmr);document.getElementById("shT").textContent="";R();return}
+if(k==="leave"){hideExam();if(S&&S.v==="q"){save()}return}
+if(k==="pick"){S.a[S.i]=+a.getAttribute("data-i");save();return R()}
+if(k==="prev"){if(S.i)S.i--;return R()}
+if(k==="next"){if(S.i+1<S.qs.length)S.i++;else S.v="sub";return R()}
+if(k==="jump"){S.i=+a.getAttribute("data-i");return R()}
+if(k==="submit"){S.v="sub";return R()}
+if(k==="back"){S.v="q";return R()}
+if(k==="final")return finish(false);
+if(k==="layali"){hideExam();if(window.layaliOpen)window.layaliOpen();return}
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(document.getElementById("sh").classList.contains("open")||document.getElementById("shp").classList.contains("open"))){e.stopImmediatePropagation();e.preventDefault()}},true);
+/* ---- كارت الصفحة الرئيسية ---- */
+function card(){if(!isOpen()&&!P.done)return"";return'<button type="button" class="shcard" data-shopen="1"><b>📝 الامتحان الشامل في المحاسبة</b><small>'+(P.done?"خلّصته بنتيجة "+P.done.pc+"%. دوس تشوف أخطاءك.":N+" سؤال صعب من امتحانات السنين وكل المنهج، ودرجتك وأخطاءك في الآخر.")+'</small><span class="shp2">'+(P.done?"✅ شوف نتيجتك":P.prog?"كمّل امتحانك":isOpen()?"مفتوح لحد 12 بالليل":"")+'</span></button>'}
+var _h=window.home;
+if(typeof _h==="function")window.home=home=function(){_h();try{var v=document.getElementById("view"),qq=document.getElementById("q");if(v&&!(qq&&qq.value.trim()))v.insertAdjacentHTML("afterbegin",card())}catch(e){}};
+try{if(typeof route==="function")route(true)}catch(e){}
+/* ---- يظهر في وش الطالب أول ما يدخل ---- */
+var seen=false;try{seen=sessionStorage.getItem("shl")==="1"}catch(e){}
+var lyOpen=document.getElementById("ly")&&document.getElementById("ly").classList.contains("open");
+if(P.prog&&isOpen()&&!seen&&!lyOpen){popup()}
+else if(!seen&&!lyOpen&&(isOpen()||P.done)&&!P.done){popup()}
+window.shamelOpen=popup;
+})();
+</script>
+
 </body>
 </html>
