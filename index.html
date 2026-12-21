@@ -2359,12 +2359,12 @@ if(ok){var prev=P.done[st2.id];P.done[st2.id]={best:Math.max(pc,prev&&prev.best|
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("ly").classList.contains("open")){e.stopImmediatePropagation();e.preventDefault()}},true);
 /* ---------- كارت على الصفحة الرئيسية ---------- */
-function card(){var c=curIdx(),n=Object.keys(P.done).length;
+function card(){if(exam()&&Date.now()>exam())return"";var c=curIdx(),n=Object.keys(P.done).length;
 return'<button type="button" class="lycard" data-lyopen="1"><b>🌙 نظام ليالي امتحان المحاسبة</b><small>مراجعة المحاسبة كلها: ملخص سريع وبعده أسئلة، وبيقفل كل حاجة ويركّز معاك إنت وبس لحد ما تبقى جاهز للامتحان.</small><span class="lyp">'+(c>=ST.length?"✅ خلصت وجاهز":n?"كمّل من الخطوة "+(c+1)+" من "+ST.length:"ابدأ دلوقتي")+'</span></button>'}
 var _home=window.home;
 if(typeof _home==="function")window.home=home=function(){_home();try{var v=document.getElementById("view"),qq=document.getElementById("q");if(v&&!(qq&&qq.value.trim()))v.insertAdjacentHTML("afterbegin",card())}catch(e){}};
 window.layaliOpen=open;
-if(P.on){try{open()}catch(e){}}
+if(P.on&&!(exam()&&Date.now()>exam())){try{open()}catch(e){}}
 try{if(typeof route==="function")route(true)}catch(e){}
 })();
 </script>
@@ -2481,7 +2481,7 @@ if(k==="layali"){hideExam();if(window.layaliOpen)window.layaliOpen();return}
 },true);
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&(document.getElementById("sh").classList.contains("open")||document.getElementById("shp").classList.contains("open"))){e.stopImmediatePropagation();e.preventDefault()}},true);
 /* ---- كارت الصفحة الرئيسية ---- */
-function card(){if(!isOpen()&&!P.done)return"";return'<button type="button" class="shcard" data-shopen="1"><b>📝 الامتحان الشامل في المحاسبة</b><small>'+(P.done?"خلّصته بنتيجة "+P.done.pc+"%. دوس تشوف أخطاءك.":N+" سؤال صعب من امتحانات السنين وكل المنهج، ودرجتك وأخطاءك في الآخر.")+'</small><span class="shp2">'+(P.done?"✅ شوف نتيجتك":P.prog?"كمّل امتحانك":isOpen()?"مفتوح لحد 12 بالليل":"")+'</span></button>'}
+function card(){if(!isOpen())return"";return'<button type="button" class="shcard" data-shopen="1"><b>📝 الامتحان الشامل في المحاسبة</b><small>'+(P.done?"خلّصته بنتيجة "+P.done.pc+"%. دوس تشوف أخطاءك.":N+" سؤال صعب من امتحانات السنين وكل المنهج، ودرجتك وأخطاءك في الآخر.")+'</small><span class="shp2">'+(P.done?"✅ شوف نتيجتك":P.prog?"كمّل امتحانك":isOpen()?"مفتوح لحد 12 بالليل":"")+'</span></button>'}
 var _h=window.home;
 if(typeof _h==="function")window.home=home=function(){_h();try{var v=document.getElementById("view"),qq=document.getElementById("q");if(v&&!(qq&&qq.value.trim()))v.insertAdjacentHTML("afterbegin",card())}catch(e){}};
 try{if(typeof route==="function")route(true)}catch(e){}
@@ -2494,5 +2494,172 @@ window.shamelOpen=popup;
 })();
 </script>
 
+<style id="layali-css">
+.lycard{display:block;width:100%;text-align:right;font:inherit;border:0;cursor:pointer;color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 14px;background:linear-gradient(135deg,#1b2a5a,#3b2a7a 60%,#6a2a8a);box-shadow:0 6px 18px rgba(40,30,110,.35);line-height:1.7}
+.lycard b{font-size:1.15rem;display:block}.lycard small{display:block;opacity:.92;font-weight:500}
+.lycard .lyp{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
+#lw{display:none;position:fixed;inset:0;z-index:100000;background:var(--bg,#fff);color:var(--ink,#1a1a1a);flex-direction:column;font-family:inherit}
+#lw.open{display:flex}
+.lyh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(135deg,#1b2a5a,#4a2a8a);color:#fff}
+.lyh b{font-size:1.05rem}.lyh button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;min-height:40px}
+.lyb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px calc(30px + env(safe-area-inset-bottom,0px))}
+.lyw{max-width:720px;margin:0 auto}
+.lyw h2{margin:6px 0 6px;color:var(--accent,#d7191c);font-size:1.3rem}
+.lysay{background:var(--chip,#f2f2f2);border-radius:16px;padding:12px 14px;margin:8px 0 14px;line-height:1.9}
+.lyst{display:flex;gap:10px;align-items:center;width:100%;text-align:right;font:inherit;border:2px solid var(--line,#e4e4e4);border-radius:14px;padding:12px;margin:8px 0;background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:56px}
+.lyst .n{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--chip,#f2f2f2);font-weight:800}
+.lyst.done{border-color:#1a9a4b}.lyst.done .n{background:#1a9a4b;color:#fff}
+.lyst.cur{border-color:var(--accent,#d7191c);box-shadow:0 0 0 4px rgba(215,25,28,.12)}.lyst.cur .n{background:var(--accent,#d7191c);color:#fff}
+.lyst.lk{opacity:.5;cursor:not-allowed}
+.lyst small{display:block;color:var(--muted,#666)}
+.lyn{margin:18px 0 4px;font-weight:800;color:var(--muted,#666)}
+.lybtn{display:block;width:100%;font:inherit;font-weight:800;border:0;border-radius:14px;padding:13px;margin:10px 0;background:var(--accent,#d7191c);color:#fff;cursor:pointer;min-height:48px}
+.lybtn.sec{background:var(--chip,#f2f2f2);color:var(--ink,#1a1a1a)}
+.lys details{border:1px solid var(--line,#e4e4e4);border-radius:14px;padding:6px 12px;margin:10px 0}
+.lys summary{font-weight:800;cursor:pointer;padding:8px 0}
+.lys h3{color:var(--accent,#d7191c);font-size:1.05rem;margin:14px 0 4px}
+.lyq{border:1px solid var(--line,#e4e4e4);border-radius:16px;padding:14px;margin:10px 0}
+.lyq p{margin:0 0 10px;font-weight:700;text-align:left;direction:ltr;white-space:pre-line}
+.lyo{display:block;width:100%;text-align:left;direction:ltr;font:inherit;padding:11px 12px;margin:7px 0;border:2px solid var(--line,#e4e4e4);border-radius:12px;background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:46px}
+.lyo.ok{border-color:#1a9a4b;background:rgba(26,154,75,.14);font-weight:700}
+.lyo.no{border-color:var(--accent,#d7191c);background:rgba(215,25,28,.12)}
+.lyo[disabled]{cursor:default}
+.lyfb{border-radius:12px;padding:10px 12px;margin:10px 0;line-height:1.8}
+.lyfb.g{background:rgba(26,154,75,.12)}.lyfb.b{background:rgba(245,180,0,.18)}
+.lybar{height:8px;border-radius:99px;background:var(--chip,#f2f2f2);overflow:hidden;margin:6px 0 12px}.lybar i{display:block;height:100%;background:var(--accent,#d7191c)}
+.lybig{font-size:2.6rem;font-weight:800;color:var(--accent,#d7191c);text-align:center}
+.lymiss{border-inline-start:4px solid var(--accent,#d7191c);padding:6px 10px;margin:8px 0;text-align:left;direction:ltr;background:var(--chip,#f2f2f2);border-radius:8px}
+.lyr{text-align:center;font-size:3rem}
+</style>
+<div id="lw" role="dialog" aria-modal="true" aria-label="نظام ليالي امتحان القانون"><div class="lyh"><b>🌙 ليالي امتحان القانون</b><button type="button" data-lw="exit">🚪 خروج</button></div><div class="lyb" id="lwb"></div></div>
+<script id="law-pack">
+(function(){var T=[
+[6,"الشركات: الأركان والبطلان",[["الأركان",["شركات الأشخاص 3: التضامن، التوصية البسيطة، المحاصة.","عامة: رضا، أهلية (21)، محل، سبب. خاصة: تعدد (2 على الأقل)، حصص، نية مشاركة، أرباح وخسائر.","شكلية: كتابة (انعقاد) وشهر، والاستثناء المحاصة."]],["الحصص والبطلان",["نقدية، عينية (تمليك أو انتفاع)، عمل، ائتمان.","شرط الأسد (حرمان من الربح أو إعفاء من الخسارة) باطل.","الشركة الفعلية: البطلان للمستقبل بس."]]],
+[["The minimum number of partners is:","2","1","3","7"],["شرط إعفاء شريك من الخسائر:","باطل (شرط الأسد)","صحيح","صحيح لو مكتوب","قابل للإبطال بس"],["الكتابة في عقد الشركة (غير المحاصة):","ركن انعقاد","للإثبات فقط","اختيارية","للشهر فقط"],["الحصة على سبيل الانتفاع، ملكيتها:","تظل للشريك","تنتقل للشركة","تنتقل للدائنين","تنتقل للمدير"],["أثر بطلان شركة باشرت نشاطها:","للمستقبل فقط","بأثر رجعي","لا أثر له","على الغير فقط"]]],
+[7,"الشخصية المعنوية وانقضاء الشركة",[["الشخصية المعنوية",["نتايجها: أهلية، ذمة، اسم، موطن، جنسية، ممثل.","الأشخاص: من الاتفاق وعمل العقد. المساهمة: من الشهر بالسجل التجاري.","بتفضل أثناء التصفية بالقدر اللازم ليها.","المدير مش وكيل عن الشركة ولا عن الشركاء."]],["أسباب الانقضاء العامة",["الأجل، انتهاء العمل، هلاك المال (كله أو جزء كبير)، اتفاق الشركاء، الإفلاس، الحل القضائي، الاندماج (ضم أو مزج)."]]],
+[["شركة المساهمة تكتسب الشخصية من:","تاريخ الشهر بالسجل التجاري","توقيع العقد","دفع رأس المال","تعيين المدير"],["موطن الشركة هو:","مركز الإدارة","موطن المدير","موطن أكبر شريك","أي فرع"],["أثناء التصفية الشخصية المعنوية:","تبقى بالقدر اللازم للتصفية","تزول فورًا","تبقى كاملة","تنتقل للشركاء"],["الاندماج بطريق المزج يعني:","نشأة شركة جديدة","بقاء الشركة الدامجة","زيادة رأس المال بس","فصل شريك"],["هلاك المال كسبب للانقضاء:","يكفي هلاك جزء كبير","لازم كله","لا ينهي الشركة","للمحاصة فقط"]]],
+[8,"التجار والمحل التجاري",[["Merchants",["التاجر: احتراف باسمه ولحسابه بقصد الربح + Legal capacity.","21 أهلية كاملة، 18 بإذن المحكمة، أقل من 18 لأ. الدولة مش تاجر."]],["Commercial establishment",["منقول معنوي بعناصر مادية ومعنوية، والعقارات مستبعدة.","البيع عقد مكتوب ويشهر، ولازم يشمل العملاء والسمعة.","البائع: تسليم، عيوب خفية، تعرض، عدم منافسة 10 سنين ما لم يتفق على أقل."]]],
+[["A commercial establishment excludes:","Immovable property","Goodwill","Trade name","Goods"],["At age 18, a person may trade:","With court authorization","Freely","Never","With a friend's consent"],["Which one is a tangible element?","Goods","Trade name","Licenses","Right to lease"],["Seller's non-competition period:","10 years","5 years","7 years","15 years"],["Which does NOT acquire merchant status?","The State","A foreigner","A legal person","A person aged 21"]]],
+[9,"التضامن والتوصية البسيطة",[["شركة التضامن",["مسؤولية شخصية وتضامنية، والمتضامن تاجر، والحصة لا تتداول.","ملخص العقد يشهر خلال 15 يوم، والقيد بالسجل التجاري خلال شهر.","الرجوع على الشريك: إعذار الشركة أولًا + حكم بالدين.","المدير ممنوع: بيع أو رهن العقارات، بيع المحل، التبرع."]],["التوصية البسيطة",["متضامن (يدير واسمه في العنوان) وموصي (مال فقط، مسؤولية محدودة، مش تاجر، ممنوع يدير).","وفاة الموصي تحل الشركة إلا لو العقد نص على انتقال الحصة."]]],
+[["مدة شهر ملخص عقد التضامن:","15 يومًا","شهر","3 أشهر","سنة"],["جزاء عدم القيد بالسجل التجاري:","عقوبة دون أثر على صحة الشركة","بطلان مطلق","حل الشركة","بطلان نسبي"],["حصة الموصي تكون:","مال فقط","عمل فقط","ائتمان","أي نوع"],["لو اسم الموصي دخل العنوان بعلمه دون اعتراض:","يعامل كمتضامن أمام الغير","يظل موصيًا","تبطل الشركة","يفقد حصته"],["إفلاس الشريك المتضامن لدين شخصي:","لا يفلس الشركة","يفلس الشركة","يفلس كل الشركاء","يبطل العقد"]]],
+[10,"شركة المحاصة",[["أهم النقط",["مستترة، بلا شخصية معنوية ولا رأس مال ولا عنوان.","لا كتابة ولا شهر (م64)، والإثبات بكل الطرق.","الغير يقاضي الشريك اللي تعامل معاه.","لا تصفية، مجرد تسوية حساب."]]],
+[["شركة المحاصة:","ليس لها شخصية معنوية","لها ذمة مستقلة","لازم تشهر","لها عنوان"],["إثبات المحاصة يكون:","بكافة طرق الإثبات","بالكتابة فقط","بالسجل التجاري","بحكم قضائي فقط"],["عند انقضاء المحاصة:","تسوية حساب","تصفية","اندماج","شهر"],["الغير يرفع دعواه على:","الشريك المتعامل معه","الشركة","المدير القانوني للشركة","كل الشركاء دائمًا"],["لو الشركاء أداروا ووقعوا معًا:","يسألون بالتضامن","لا يسألون","يسأل أكبرهم","تسأل الشركة"]]],
+[11,"الأوراق التجارية",[["Commercial papers",["القانون لم يعرفها. ذكر: الكمبيالة، الشيك، السند لأمر.","شكلية، مبلغ نقدي بميعاد، تداول بالتظهير أو التسليم، أداة وفاء.","الوظائف: تنفيذ عقد الصرف، وفاء، ائتمان."]]],
+[["Who defined commercial papers?","Scholars and the judiciary","The Commercial Code","The Central Bank","The Civil Code"],["Which is a commercial paper?","Bill of exchange","Lease contract","Invoice","Company share capital"],["Commercial papers are negotiated by:","Endorsement or delivery","Debtor's acceptance only","Court judgment","Official notice"],["Discounting at a bank shows the function of:","Credit","Proof","Solidarity","Publicity"],["Without the legally required form, the paper:","Loses its character","Stays valid","Becomes a cheque","Needs witnesses only"]]],
+[12,"الإفلاس",[["Bankruptcy",["توقف التاجر عن دفع ديونه التجارية.","الشروط: تاجر، ملزم بدفاتر، توقف، دين تجاري، صلة، ومعاهم حكم (شرط شكلي).","يطلبه: التاجر، دائن، النيابة، المحكمة.","لا إفلاس: صغار التجار، الدولة، التوقف عن الضرايب والغرامات.","الآثار: تقييد الحرية، مساعدة مالية، حرمان من حقوق، عقوبات."]]],
+[["Who can NOT be declared bankrupt?","Small business owners","A concealed merchant","An apparent merchant","A merchant keeping books"],["The formal condition of bankruptcy is:","A court judgment","A telegram","A creditor's letter","Registration of books"],["Which may NOT file for bankruptcy?","The debtor's neighbour","The debtor","A creditor","Public Prosecution"],["التوقف عن دفع الضرائب:","لا يشهر الإفلاس","يشهر الإفلاس","يشهر الإعسار التجاري","يحل الشركة"],["The debt must be:","Commercial","Civil","A tax","A fine"]]]];
+var L=[],Q={};T.forEach(function(t){var k="sum:law-"+t[0];L.push({key:k,title:"⚖️ القانون التجاري: "+t[1],n:"محاضرة "+t[0],html:t[2].map(function(s){return sec(s[0],s[1])}).join("")});Q[k]=t[3]});
+var r=addContent({subject:"law",source:"ملخص ام سماح الفاينل",lectures:L,qbl:Q,fd:[["الشركات: تضامن vs توصية vs محاصة",["التضامن: شخصية معنوية، شهر، كل الشركاء متضامنين وتجار.","التوصية: متضامنين + موصين بمسؤولية محدودة.","المحاصة: بلا شخصية ولا شهر ولا تصفية."]]]});
+if(!r.ok)console.error(r.err)})();
+(function(){var r=addContent({subject:"law",source:"ملخص ورك البرص",qbl:{
+"sum:law-2":[["Civil witness proof is not allowed above:","EGP 1,000","EGP 500","EGP 5,000","EGP 10,000"],["Commercial legal interest is:","5% from the due date","4% from the claim","5% from the claim","7% from the due date"],["Maximum agreed interest (non-banking):","7%","4%","5%","15%"],["Limitation between merchants:","7 years","15 years","5 years","10 years"],["Solidarity among commercial debtors is:","Presumed","Never allowed","Only by court","Only in writing"],["Declaring civil insolvency is:","Discretionary for the court","Mandatory","Automatic by law","Decided by the creditor"],["A judge granting grace for a commercial debt:","Prohibited except necessity without harm","Always allowed","Allowed if the creditor is rich","Mandatory"]],
+"sum:law-3":[["Which is an isolated commercial act?","Establishing commercial companies","Agriculture","A liberal profession","Artistic production"],["Purchasing movables is commercial when done with intent to:","Sell or lease them","Consume them","Donate them","Keep them"],["The two elements of an enterprise are:","Professionalism and speculation","Writing and publicity","Capital and name","Consent and cause"],["The Article 5 list is:","Given as examples","Exhaustive","Only for companies","Optional for judges"],["Which needs to be done professionally to be commercial?","Land transport","Shipbuilding","Buying movables to sell","Buying aircraft"],["Which is NOT commercial?","Agriculture","Insurance","Banking","Brokerage"]]}});if(!r.ok)console.error(r.err)})();
+</script>
+<script id="layali-law-js">
+(function(){
+var K="layali_law_v1",SUBJ="law";
+function ld(){try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}}
+var P=ld();P.done=P.done||{};
+function sv(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
+function E(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+var L8=[1,2,3,6,7,8,9,10,11,12].map(function(n){return"sum:law-"+n});
+/* ---------- pools: كلها من محتوى الموقع نفسه ---------- */
+function mk(a){return{q:a[0],opts:a.slice(1),ans:a[1],ex:"",fix:0}}
+function addTo(out,seen,it){if(!it||!it.q||it.opts.length<2||seen[it.q])return;seen[it.q]=1;out.push(it)}
+function lecQs(keys){var out=[],seen={},g=null;try{g=qbGroups(SUBJ)}catch(e){}
+keys.forEach(function(k){((window.GQ&&GQ[SUBJ]&&GQ[SUBJ][k])||[]).forEach(function(a){addTo(out,seen,mk(a))});
+if(g&&g.G[k])g.G[k].forEach(function(n){addTo(out,seen,mk(QZ[SUBJ][n]))})});return out}
+function genQs(){var out=[],seen={};try{qbGroups(SUBJ).gen.forEach(function(n){addTo(out,seen,mk(QZ[SUBJ][n]))})}catch(e){}return out}
+function pexQs(){var out=[];((window.PEX&&PEX[SUBJ])||[]).forEach(function(e){e.parts.forEach(function(p){p.q.forEach(function(x){
+if(Array.isArray(x[1])&&typeof x[2]==="number"&&x[1][x[2]]!==undefined)out.push({q:x[0],opts:x[1],ans:x[1][x[2]],ex:x[3]||"",fix:1})})})});return out}
+function allQs(){var o=[],s={};lecQs(L8).concat(genQs()).forEach(function(i){addTo(o,s,i)});return o}
+function nm(k){try{return SUM[k][0]}catch(e){return k}}
+/* ---------- المراحل ---------- */
+var ST=[
+{id:"a",night:1,t:"المقدمة والمصادر",lec:L8.slice(0,1),size:8,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"b",night:1,t:"المدني والتجاري",lec:L8.slice(1,2),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"c",night:1,t:"الأعمال التجارية",lec:L8.slice(2,3),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"d",night:1,t:"الشركات والشخصية المعنوية (6 و7)",lec:L8.slice(3,5),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"e",night:2,t:"التاجر والمحل التجاري (8)",lec:L8.slice(5,6),size:5,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"f",night:2,t:"التضامن والتوصية (9)",lec:L8.slice(6,7),size:5,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"g",night:2,t:"المحاصة والأوراق والإفلاس (10 إلى 12)",lec:L8.slice(7),size:12,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"h",night:2,t:"الفروق المهمة",lec:L8,read:"fd",size:12,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"z",night:2,t:"بروفة الامتحان الأخيرة",final:1,size:30,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."}
+];
+function stById(i){return ST[i]}
+function isDone(i){return !!P.done[ST[i].id]}
+function curIdx(){for(var i=0;i<ST.length;i++)if(!isDone(i))return i;return ST.length}
+function pool(st){if(st.past)return pexQs();if(st.final){var p=shf(pexQs()).slice(0,15),r=shf(allQs()).slice(0,30);return p.concat(r)}return lecQs(st.lec)}
+function build(st,carry){var p=pool(st),size=st.past?p.length:Math.min(st.size||10,p.length),out=[],seen={};
+(carry||[]).forEach(function(c){if(out.length<size&&!seen[c.q]){seen[c.q]=1;out.push(c)}});
+shf(p).forEach(function(c){if(out.length<size&&!seen[c.q]){seen[c.q]=1;out.push(c)}});
+if(st.past&&!(carry&&carry.length))out=p.slice(0,size);
+return out.map(function(c){return{q:c.q,opts:c.fix?c.opts.slice():shf(c.opts),ans:c.ans,ex:c.ex,fix:c.fix,o0:c.opts}})}
+/* ---------- حالة الشاشة ---------- */
+var S={v:"map",st:0,qs:[],i:0,sc:0,miss:[],pk:null};
+var B=function(){return document.getElementById("lwb")};
+function exam(){var d=(window.DATA||[]).filter(function(x){return x.id===SUBJ})[0];return d&&d.x?new Date(d.x).getTime():0}
+function leftTxt(){var t=exam();if(!t)return"";var ms=t-Date.now();if(ms<=0)return"الامتحان النهارده، بالتوفيق يا بطل!";var h=Math.floor(ms/36e5),d=Math.floor(h/24);return d>=1?"فاضل حوالي "+d+" يوم، وقتك كويس ومعانا خطة.":"فاضل حوالي "+h+" ساعة، وإنت ماشي صح."}
+function hello(){var c=curIdx(),n=Object.keys(P.done).length;
+if(c>=ST.length)return"إنت خلصت كل حاجة يا بطل 🎉 ومن غير توتر: إنت جاهز.";
+if(!n)return"أهلًا يا صاحبي 👋 إحنا هنخلّص القانون سوا خطوة خطوة، من غير توتر ولا استعجال. كل خطوة: ملخص سريع وبعده أسئلة. وأنا معاك لحد ما تدخل الامتحان وإنت واثق في نفسك. "+leftTxt();
+return"رجعت تاني 💪 كويس جدًا. إنت خلصت "+n+" من "+ST.length+" خطوات، فاضل القليل. "+leftTxt()}
+function mapV(){var c=curIdx(),h='<div class="lyw"><h2>🌙 ليالي امتحان القانون</h2><div class="lysay">'+E(hello())+'</div>',nt=0;
+ST.forEach(function(s,i){if(s.night!==nt){nt=s.night;h+='<div class="lyn">'+(nt===1?"🌙 الجزء الأول (ابدأ بيه)":"🌙 الجزء التاني")+'</div>'}
+var dn=isDone(i),cur=i===c,lk=i>c;
+h+='<button type="button" class="lyst '+(dn?"done":"")+(cur?" cur":"")+(lk?" lk":"")+'" data-lw="go" data-i="'+i+'"'+(lk?' aria-disabled="true"':'')+'><span class="n">'+(dn?"✓":lk?"🔒":(i+1))+'</span><span><b>'+E(s.t)+'</b><small>'+(dn?"خلصتها"+(P.done[s.id].best?" · أعلى نتيجة "+P.done[s.id].best+"%":""):cur?"دي خطوتك دلوقتي":"هتتفتح لما تخلّص اللي قبلها")+'</small></span></button>'});
+if(c>=ST.length)h+='<button type="button" class="lybtn" data-lw="ready">🎓 شوف رسالتك</button>';
+return h+'</div>'}
+function secHTML(st){var h='';
+if(st.read==="sh"){var a=(window.SH&&SH[SUBJ])||[];h+='<details open><summary>⚡ أهم النقط في دقيقة</summary><ul style="padding-inline-start:20px">'+a.map(function(x){return'<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul></details>'}
+else if(st.read==="fd"){var f=(window.FD&&FD[SUBJ])||[];h+=f.map(function(x,i){return'<details'+(i<2?' open':'')+'><summary>'+x[0]+'</summary><ul style="padding-inline-start:20px">'+x[1].map(function(y){return'<li style="margin:6px 0">'+y+'</li>'}).join("")+'</ul></details>'}).join("")}
+else if(st.lec&&!st.read){h+=st.lec.map(function(k,i){var s=window.SUM&&SUM[k];return s?'<details'+(i===0?' open':'')+'><summary>'+s[0]+'</summary>'+s[1]+'</details>':''}).join("")}
+return h}
+function introV(){var st=ST[S.st],r=secHTML(st);
+return'<div class="lyw"><button type="button" class="lybtn sec" data-lw="map">← خطواتي</button><h2>'+E(st.t)+'</h2><div class="lysay">'+E(st.say)+'</div>'+(r?'<div class="lys">'+r+'</div>':'')+
+'<button type="button" class="lybtn" data-lw="start">'+(r?"خلصت قراية، يلا الأسئلة 💪":"يلا نبدأ 💪")+'</button></div>'}
+function quizV(){var st=ST[S.st],q=S.qs[S.i],tot=S.qs.length,h='<div class="lyw"><div style="color:var(--muted,#666)">'+E(st.t)+' · سؤال '+(S.i+1)+' من '+tot+'</div><div class="lybar"><i style="width:'+Math.round(S.i/tot*100)+'%"></i></div><div class="lyq"><p>'+E(q.q)+'</p>';
+q.opts.forEach(function(o,i){var cl="lyo";if(S.pk!==null){if(o===q.ans)cl+=" ok";else if(i===S.pk)cl+=" no"}
+h+='<button type="button" class="'+cl+'" data-lw="pick" data-i="'+i+'"'+(S.pk!==null?" disabled":"")+'>'+E(o)+'</button>'});
+h+='</div>';
+if(S.pk!==null){var okk=q.opts[S.pk]===q.ans;h+='<div class="lyfb '+(okk?"g":"b")+'">'+(okk?"برافو عليك 👌 كده تمام.":"ولا يهمك، ده بيتغلط فيه كتير. الصح هو: <b dir=\"ltr\">"+E(q.ans)+"</b> وكده مش هتنساه.")+(q.ex?'<br><small dir="ltr" style="display:block;text-align:left">'+E(q.ex)+'</small>':'')+'</div><button type="button" class="lybtn" data-lw="next">'+(S.i+1<tot?"السؤال اللي بعده":"شوف نتيجتك")+'</button>'}
+return h+'</div>'}
+function resV(){var st=ST[S.st],tot=S.qs.length,pc=Math.round(S.sc/tot*100),ok=S.sc/tot>=st.pass,h='<div class="lyw"><div class="lyr">'+(ok?"🔥":"💪")+'</div><div class="lybig">'+S.sc+' / '+tot+'</div>';
+if(ok)h+='<div class="lysay">عاش يا صاحبي! 🔥 عدّيت الخطوة دي بـ '+pc+'%. كمّل على خطوتك الجاية براحتك.</div>';
+else h+='<div class="lysay">قريب جدًا يا صاحبي 💪 ومتقلقش، ده جزء من المذاكرة. بص على اللي غلطت فيه تحت، وإحنا نعيد بأسئلة فيها اللي غلطت فيه وبكده هيتثبّت. محتاج '+Math.round(st.pass*100)+'% وإنت جبت '+pc+'%.</div>';
+if(S.miss.length){h+='<h3 style="margin:14px 0 6px">اللي غلطت فيه</h3>'+S.miss.map(function(m){return'<div class="lymiss"><div>'+E(m.q)+'</div><b>✅ '+E(m.ans)+'</b>'+(m.ex?'<div><small>'+E(m.ex)+'</small></div>':'')+'</div>'}).join("")}
+if(ok)h+='<button type="button" class="lybtn" data-lw="map">كمّل للي بعده →</button>';
+else h+='<button type="button" class="lybtn" data-lw="retry">أعيد بأسئلة جديدة 💪</button><button type="button" class="lybtn sec" data-lw="review">أراجع الملخص الأول</button><button type="button" class="lybtn sec" data-lw="map">← خطواتي</button>';
+return h+'</div>'}
+function readyV(){var best=ST.map(function(s){return P.done[s.id]&&P.done[s.id].best?P.done[s.id].best:0}),avg=Math.round(best.reduce(function(a,b){return a+b},0)/ST.length);
+return'<div class="lyw"><div class="lyr">🎓</div><h2 style="text-align:center">إنت جاهز يا بطل</h2><div class="lysay">خلّصت كل خطوات ليالي القانون، وبمتوسط '+avg+'%. من غير ما نلف ولا ندور، اللي ذاكرته كفاية وزيادة. نام كويس، اشرب حاجة حلوة، ودخّل الامتحان وإنت هادي. إنت قدّها! 💙<br><br>ولو حابب تراجع أي خطوة تاني، افتحها من قايمة الخطوات في أي وقت.</div><button type="button" class="lybtn" data-lw="exit">🚪 اخرج من نظام الليالي</button><button type="button" class="lybtn sec" data-lw="map">← خطواتي</button></div>'}
+function R(){var b=B();if(!b)return;var h=S.v==="map"?mapV():S.v==="intro"?introV():S.v==="quiz"?quizV():S.v==="res"?resV():readyV();b.innerHTML=h;b.scrollTop=0}
+/* ---------- فتح وقفل ---------- */
+function open(){P.on=1;sv();var o=document.getElementById("lw");o.classList.add("open");document.body.style.overflow="hidden";S.v=curIdx()>=ST.length&&S.v==="ready"?"ready":"map";R()}
+function exit(){P.on=0;sv();document.getElementById("lw").classList.remove("open");document.body.style.overflow="";try{if(typeof route==="function")route(true)}catch(e){}}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-lwopen]");if(t){e.preventDefault();open();return}
+var a=e.target.closest("#lw [data-lw]");if(!a)return;e.stopPropagation();var k=a.getAttribute("data-lw");
+if(k==="exit")return exit();
+if(k==="map"){S.v="map";return R()}
+if(k==="ready"){S.v="ready";return R()}
+if(k==="go"){var i=+a.getAttribute("data-i");if(i>curIdx())return;S.st=i;S.v="intro";S.carry=null;return R()}
+if(k==="review"){S.v="intro";return R()}
+if(k==="start"||k==="retry"){var st=ST[S.st];S.qs=build(st,k==="retry"?S.miss:null);if(!S.qs.length){S.v="map";return R()}S.i=0;S.sc=0;S.miss=[];S.pk=null;S.v="quiz";return R()}
+if(k==="pick"){if(S.pk!==null)return;var q=S.qs[S.i],ix=+a.getAttribute("data-i");S.pk=ix;if(q.opts[ix]===q.ans)S.sc++;else S.miss.push(q);return R()}
+if(k==="next"){S.i++;S.pk=null;if(S.i>=S.qs.length){var st2=ST[S.st],ok=S.sc/S.qs.length>=st2.pass,pc=Math.round(S.sc/S.qs.length*100);
+if(ok){var prev=P.done[st2.id];P.done[st2.id]={best:Math.max(pc,prev&&prev.best||0)};sv()}S.v="res"}return R()}
+},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("lw").classList.contains("open")){e.stopImmediatePropagation();e.preventDefault()}},true);
+/* ---------- كارت على الصفحة الرئيسية ---------- */
+function card(){var c=curIdx(),n=Object.keys(P.done).length;
+return'<button type="button" class="lycard" data-lwopen="1"><b>🌙 نظام ليالي امتحان القانون</b><small>مراجعة القانون كلها: ملخص سريع وبعده أسئلة، وبيقفل كل حاجة ويركّز معاك إنت وبس لحد ما تبقى جاهز للامتحان.</small><span class="lyp">'+(c>=ST.length?"✅ خلصت وجاهز":n?"كمّل من الخطوة "+(c+1)+" من "+ST.length:"ابدأ دلوقتي")+'</span></button>'}
+var _home=window.home;
+if(typeof _home==="function")window.home=home=function(){_home();try{var v=document.getElementById("view"),qq=document.getElementById("q");if(v&&!(qq&&qq.value.trim()))v.insertAdjacentHTML("afterbegin",card())}catch(e){}};
+window.lawNightsOpen=open;
+if(P.on){try{open()}catch(e){}}
+try{if(typeof route==="function")route(true)}catch(e){}
+})();
+</script>
 </body>
 </html>
