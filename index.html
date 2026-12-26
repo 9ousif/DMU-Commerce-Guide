@@ -2498,8 +2498,8 @@ window.shamelOpen=popup;
 .lycard{display:block;width:100%;text-align:right;font:inherit;border:0;cursor:pointer;color:#fff;border-radius:18px;padding:16px 18px;margin:0 0 14px;background:linear-gradient(135deg,#1b2a5a,#3b2a7a 60%,#6a2a8a);box-shadow:0 6px 18px rgba(40,30,110,.35);line-height:1.7}
 .lycard b{font-size:1.15rem;display:block}.lycard small{display:block;opacity:.92;font-weight:500}
 .lycard .lyp{display:inline-block;margin-top:8px;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px;font-size:.85rem;font-weight:700}
-#lw{display:none;position:fixed;inset:0;z-index:100000;background:var(--bg,#fff);color:var(--ink,#1a1a1a);flex-direction:column;font-family:inherit}
-#lw.open{display:flex}
+#mw{display:none;position:fixed;inset:0;z-index:100000;background:var(--bg,#fff);color:var(--ink,#1a1a1a);flex-direction:column;font-family:inherit}
+#mw.open{display:flex}
 .lyh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:linear-gradient(135deg,#1b2a5a,#4a2a8a);color:#fff}
 .lyh b{font-size:1.05rem}.lyh button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:8px 14px;background:rgba(255,255,255,.2);color:#fff;cursor:pointer;min-height:40px}
 .lyb{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 14px calc(30px + env(safe-area-inset-bottom,0px))}
@@ -2531,7 +2531,6 @@ window.shamelOpen=popup;
 .lymiss{border-inline-start:4px solid var(--accent,#d7191c);padding:6px 10px;margin:8px 0;text-align:left;direction:ltr;background:var(--chip,#f2f2f2);border-radius:8px}
 .lyr{text-align:center;font-size:3rem}
 </style>
-<div id="lw" role="dialog" aria-modal="true" aria-label="نظام ليالي امتحان القانون"><div class="lyh"><b>🌙 ليالي امتحان القانون</b><button type="button" data-lw="exit">🚪 خروج</button></div><div class="lyb" id="lwb"></div></div>
 <script id="law-pack">
 (function(){var T=[
 [6,"الشركات: الأركان والبطلان",[["الأركان",["شركات الأشخاص 3: التضامن، التوصية البسيطة، المحاصة.","عامة: رضا، أهلية (21)، محل، سبب. خاصة: تعدد (2 على الأقل)، حصص، نية مشاركة، أرباح وخسائر.","شكلية: كتابة (انعقاد) وشهر، والاستثناء المحاصة."]],["الحصص والبطلان",["نقدية، عينية (تمليك أو انتفاع)، عمل، ائتمان.","شرط الأسد (حرمان من الربح أو إعفاء من الخسارة) باطل.","الشركة الفعلية: البطلان للمستقبل بس."]]],
@@ -2555,15 +2554,18 @@ if(!r.ok)console.error(r.err)})();
 "sum:law-2":[["Civil witness proof is not allowed above:","EGP 1,000","EGP 500","EGP 5,000","EGP 10,000"],["Commercial legal interest is:","5% from the due date","4% from the claim","5% from the claim","7% from the due date"],["Maximum agreed interest (non-banking):","7%","4%","5%","15%"],["Limitation between merchants:","7 years","15 years","5 years","10 years"],["Solidarity among commercial debtors is:","Presumed","Never allowed","Only by court","Only in writing"],["Declaring civil insolvency is:","Discretionary for the court","Mandatory","Automatic by law","Decided by the creditor"],["A judge granting grace for a commercial debt:","Prohibited except necessity without harm","Always allowed","Allowed if the creditor is rich","Mandatory"]],
 "sum:law-3":[["Which is an isolated commercial act?","Establishing commercial companies","Agriculture","A liberal profession","Artistic production"],["Purchasing movables is commercial when done with intent to:","Sell or lease them","Consume them","Donate them","Keep them"],["The two elements of an enterprise are:","Professionalism and speculation","Writing and publicity","Capital and name","Consent and cause"],["The Article 5 list is:","Given as examples","Exhaustive","Only for companies","Optional for judges"],["Which needs to be done professionally to be commercial?","Land transport","Shipbuilding","Buying movables to sell","Buying aircraft"],["Which is NOT commercial?","Agriculture","Insurance","Banking","Brokerage"]]}});if(!r.ok)console.error(r.err)})();
 </script>
-<script id="layali-law-js">
+
+<style>#mw{display:none;position:fixed;inset:0;z-index:100000;background:var(--bg,#fff);color:var(--ink,#1a1a1a);flex-direction:column;font-family:inherit}#mw.open{display:flex}</style>
+<div id="mw" role="dialog" aria-modal="true" aria-label="نظام ليالي امتحان الإدارة"><div class="lyh"><b>🌙 ليالي امتحان الإدارة</b><button type="button" data-mw="exit">🚪 خروج</button></div><div class="lyb" id="mwb"></div></div>
+<script id="layali-mgt-js">
 (function(){
-var K="layali_law_v1",SUBJ="law";
+var K="layali_mgt_v1",SUBJ="management";
 function ld(){try{return JSON.parse(localStorage.getItem(K)||"{}")}catch(e){return{}}}
 var P=ld();P.done=P.done||{};
 function sv(){try{localStorage.setItem(K,JSON.stringify(P))}catch(e){}}
 function E(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function shf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-var L8=[1,2,3,6,7,8,9,10,11,12].map(function(n){return"sum:law-"+n});
+var L8=[1,2,3,4,5,6,7,8,9,10].map(function(n){return"sum:mgt-"+n});
 /* ---------- pools: كلها من محتوى الموقع نفسه ---------- */
 function mk(a){return{q:a[0],opts:a.slice(1),ans:a[1],ex:"",fix:0}}
 function addTo(out,seen,it){if(!it||!it.q||it.opts.length<2||seen[it.q])return;seen[it.q]=1;out.push(it)}
@@ -2577,15 +2579,15 @@ function allQs(){var o=[],s={};lecQs(L8).concat(genQs()).forEach(function(i){add
 function nm(k){try{return SUM[k][0]}catch(e){return k}}
 /* ---------- المراحل ---------- */
 var ST=[
-{id:"a",night:1,t:"المقدمة والمصادر",lec:L8.slice(0,1),size:8,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"b",night:1,t:"المدني والتجاري",lec:L8.slice(1,2),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"c",night:1,t:"الأعمال التجارية",lec:L8.slice(2,3),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"d",night:1,t:"الشركات والشخصية المعنوية (6 و7)",lec:L8.slice(3,5),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"e",night:2,t:"التاجر والمحل التجاري (8)",lec:L8.slice(5,6),size:5,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"f",night:2,t:"التضامن والتوصية (9)",lec:L8.slice(6,7),size:5,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"g",night:2,t:"المحاصة والأوراق والإفلاس (10 إلى 12)",lec:L8.slice(7),size:12,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"a",night:1,t:"مقدمة ومستويات الإدارة (1 و2)",lec:L8.slice(0,2),size:12,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"b",night:1,t:"النظريات الكلاسيكية (3)",lec:L8.slice(2,3),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"c",night:1,t:"النظرية الإدارية (4)",lec:L8.slice(3,4),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"d",night:1,t:"السلوكية وعلم الإدارة والبيئة (5)",lec:L8.slice(4,5),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"e",night:2,t:"الثقافة التنظيمية (6 و7)",lec:L8.slice(5,7),size:10,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"f",night:2,t:"البيئة الخارجية والأخلاقيات (8 و9)",lec:L8.slice(7,9),size:12,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
+{id:"g",night:2,t:"الإدارة والقيادة (10)",lec:L8.slice(9),size:5,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
 {id:"h",night:2,t:"الفروق المهمة",lec:L8,read:"fd",size:12,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."},
-{id:"z",night:2,t:"بروفة الامتحان الأخيرة",final:1,size:30,pass:.7,say:"اقرا الملخص وبعده حل الأسئلة."}
+{id:"z",night:2,t:"بروفة الامتحان الأخيرة",final:1,read:"sh",size:30,pass:.7,say:"راجع أهم النقط، وبعدها امتحان من المنهج كله."}
 ];
 function stById(i){return ST[i]}
 function isDone(i){return !!P.done[ST[i].id]}
@@ -2598,18 +2600,18 @@ if(st.past&&!(carry&&carry.length))out=p.slice(0,size);
 return out.map(function(c){return{q:c.q,opts:c.fix?c.opts.slice():shf(c.opts),ans:c.ans,ex:c.ex,fix:c.fix,o0:c.opts}})}
 /* ---------- حالة الشاشة ---------- */
 var S={v:"map",st:0,qs:[],i:0,sc:0,miss:[],pk:null};
-var B=function(){return document.getElementById("lwb")};
+var B=function(){return document.getElementById("mwb")};
 function exam(){var d=(window.DATA||[]).filter(function(x){return x.id===SUBJ})[0];return d&&d.x?new Date(d.x).getTime():0}
 function leftTxt(){var t=exam();if(!t)return"";var ms=t-Date.now();if(ms<=0)return"الامتحان النهارده، بالتوفيق يا بطل!";var h=Math.floor(ms/36e5),d=Math.floor(h/24);return d>=1?"فاضل حوالي "+d+" يوم، وقتك كويس ومعانا خطة.":"فاضل حوالي "+h+" ساعة، وإنت ماشي صح."}
 function hello(){var c=curIdx(),n=Object.keys(P.done).length;
 if(c>=ST.length)return"إنت خلصت كل حاجة يا بطل 🎉 ومن غير توتر: إنت جاهز.";
-if(!n)return"أهلًا يا صاحبي 👋 إحنا هنخلّص القانون سوا خطوة خطوة، من غير توتر ولا استعجال. كل خطوة: ملخص سريع وبعده أسئلة. وأنا معاك لحد ما تدخل الامتحان وإنت واثق في نفسك. "+leftTxt();
+if(!n)return"أهلًا يا صاحبي 👋 إحنا هنخلّص الإدارة سوا خطوة خطوة، من غير توتر ولا استعجال. كل خطوة: ملخص سريع وبعده أسئلة. وأنا معاك لحد ما تدخل الامتحان وإنت واثق في نفسك. "+leftTxt();
 return"رجعت تاني 💪 كويس جدًا. إنت خلصت "+n+" من "+ST.length+" خطوات، فاضل القليل. "+leftTxt()}
-function mapV(){var c=curIdx(),h='<div class="lyw"><h2>🌙 ليالي امتحان القانون</h2><div class="lysay">'+E(hello())+'</div>',nt=0;
+function mapV(){var c=curIdx(),h='<div class="lyw"><h2>🌙 ليالي امتحان الإدارة</h2><div class="lysay">'+E(hello())+'</div>',nt=0;
 ST.forEach(function(s,i){if(s.night!==nt){nt=s.night;h+='<div class="lyn">'+(nt===1?"🌙 الجزء الأول (ابدأ بيه)":"🌙 الجزء التاني")+'</div>'}
 var dn=isDone(i),cur=i===c,lk=i>c;
-h+='<button type="button" class="lyst '+(dn?"done":"")+(cur?" cur":"")+(lk?" lk":"")+'" data-lw="go" data-i="'+i+'"'+(lk?' aria-disabled="true"':'')+'><span class="n">'+(dn?"✓":lk?"🔒":(i+1))+'</span><span><b>'+E(s.t)+'</b><small>'+(dn?"خلصتها"+(P.done[s.id].best?" · أعلى نتيجة "+P.done[s.id].best+"%":""):cur?"دي خطوتك دلوقتي":"هتتفتح لما تخلّص اللي قبلها")+'</small></span></button>'});
-if(c>=ST.length)h+='<button type="button" class="lybtn" data-lw="ready">🎓 شوف رسالتك</button>';
+h+='<button type="button" class="lyst '+(dn?"done":"")+(cur?" cur":"")+(lk?" lk":"")+'" data-mw="go" data-i="'+i+'"'+(lk?' aria-disabled="true"':'')+'><span class="n">'+(dn?"✓":lk?"🔒":(i+1))+'</span><span><b>'+E(s.t)+'</b><small>'+(dn?"خلصتها"+(P.done[s.id].best?" · أعلى نتيجة "+P.done[s.id].best+"%":""):cur?"دي خطوتك دلوقتي":"هتتفتح لما تخلّص اللي قبلها")+'</small></span></button>'});
+if(c>=ST.length)h+='<button type="button" class="lybtn" data-mw="ready">🎓 شوف رسالتك</button>';
 return h+'</div>'}
 function secHTML(st){var h='';
 if(st.read==="sh"){var a=(window.SH&&SH[SUBJ])||[];h+='<details open><summary>⚡ أهم النقط في دقيقة</summary><ul style="padding-inline-start:20px">'+a.map(function(x){return'<li style="margin:6px 0">'+x+'</li>'}).join("")+'</ul></details>'}
@@ -2617,29 +2619,29 @@ else if(st.read==="fd"){var f=(window.FD&&FD[SUBJ])||[];h+=f.map(function(x,i){r
 else if(st.lec&&!st.read){h+=st.lec.map(function(k,i){var s=window.SUM&&SUM[k];return s?'<details'+(i===0?' open':'')+'><summary>'+s[0]+'</summary>'+s[1]+'</details>':''}).join("")}
 return h}
 function introV(){var st=ST[S.st],r=secHTML(st);
-return'<div class="lyw"><button type="button" class="lybtn sec" data-lw="map">← خطواتي</button><h2>'+E(st.t)+'</h2><div class="lysay">'+E(st.say)+'</div>'+(r?'<div class="lys">'+r+'</div>':'')+
-'<button type="button" class="lybtn" data-lw="start">'+(r?"خلصت قراية، يلا الأسئلة 💪":"يلا نبدأ 💪")+'</button></div>'}
+return'<div class="lyw"><button type="button" class="lybtn sec" data-mw="map">← خطواتي</button><h2>'+E(st.t)+'</h2><div class="lysay">'+E(st.say)+'</div>'+(r?'<div class="lys">'+r+'</div>':'')+
+'<button type="button" class="lybtn" data-mw="start">'+(r?"خلصت قراية، يلا الأسئلة 💪":"يلا نبدأ 💪")+'</button></div>'}
 function quizV(){var st=ST[S.st],q=S.qs[S.i],tot=S.qs.length,h='<div class="lyw"><div style="color:var(--muted,#666)">'+E(st.t)+' · سؤال '+(S.i+1)+' من '+tot+'</div><div class="lybar"><i style="width:'+Math.round(S.i/tot*100)+'%"></i></div><div class="lyq"><p>'+E(q.q)+'</p>';
 q.opts.forEach(function(o,i){var cl="lyo";if(S.pk!==null){if(o===q.ans)cl+=" ok";else if(i===S.pk)cl+=" no"}
-h+='<button type="button" class="'+cl+'" data-lw="pick" data-i="'+i+'"'+(S.pk!==null?" disabled":"")+'>'+E(o)+'</button>'});
+h+='<button type="button" class="'+cl+'" data-mw="pick" data-i="'+i+'"'+(S.pk!==null?" disabled":"")+'>'+E(o)+'</button>'});
 h+='</div>';
-if(S.pk!==null){var okk=q.opts[S.pk]===q.ans;h+='<div class="lyfb '+(okk?"g":"b")+'">'+(okk?"برافو عليك 👌 كده تمام.":"ولا يهمك، ده بيتغلط فيه كتير. الصح هو: <b dir=\"ltr\">"+E(q.ans)+"</b> وكده مش هتنساه.")+(q.ex?'<br><small dir="ltr" style="display:block;text-align:left">'+E(q.ex)+'</small>':'')+'</div><button type="button" class="lybtn" data-lw="next">'+(S.i+1<tot?"السؤال اللي بعده":"شوف نتيجتك")+'</button>'}
+if(S.pk!==null){var okk=q.opts[S.pk]===q.ans;h+='<div class="lyfb '+(okk?"g":"b")+'">'+(okk?"برافو عليك 👌 كده تمام.":"ولا يهمك، ده بيتغلط فيه كتير. الصح هو: <b dir=\"ltr\">"+E(q.ans)+"</b> وكده مش هتنساه.")+(q.ex?'<br><small dir="ltr" style="display:block;text-align:left">'+E(q.ex)+'</small>':'')+'</div><button type="button" class="lybtn" data-mw="next">'+(S.i+1<tot?"السؤال اللي بعده":"شوف نتيجتك")+'</button>'}
 return h+'</div>'}
 function resV(){var st=ST[S.st],tot=S.qs.length,pc=Math.round(S.sc/tot*100),ok=S.sc/tot>=st.pass,h='<div class="lyw"><div class="lyr">'+(ok?"🔥":"💪")+'</div><div class="lybig">'+S.sc+' / '+tot+'</div>';
 if(ok)h+='<div class="lysay">عاش يا صاحبي! 🔥 عدّيت الخطوة دي بـ '+pc+'%. كمّل على خطوتك الجاية براحتك.</div>';
 else h+='<div class="lysay">قريب جدًا يا صاحبي 💪 ومتقلقش، ده جزء من المذاكرة. بص على اللي غلطت فيه تحت، وإحنا نعيد بأسئلة فيها اللي غلطت فيه وبكده هيتثبّت. محتاج '+Math.round(st.pass*100)+'% وإنت جبت '+pc+'%.</div>';
 if(S.miss.length){h+='<h3 style="margin:14px 0 6px">اللي غلطت فيه</h3>'+S.miss.map(function(m){return'<div class="lymiss"><div>'+E(m.q)+'</div><b>✅ '+E(m.ans)+'</b>'+(m.ex?'<div><small>'+E(m.ex)+'</small></div>':'')+'</div>'}).join("")}
-if(ok)h+='<button type="button" class="lybtn" data-lw="map">كمّل للي بعده →</button>';
-else h+='<button type="button" class="lybtn" data-lw="retry">أعيد بأسئلة جديدة 💪</button><button type="button" class="lybtn sec" data-lw="review">أراجع الملخص الأول</button><button type="button" class="lybtn sec" data-lw="map">← خطواتي</button>';
+if(ok)h+='<button type="button" class="lybtn" data-mw="map">كمّل للي بعده →</button>';
+else h+='<button type="button" class="lybtn" data-mw="retry">أعيد بأسئلة جديدة 💪</button><button type="button" class="lybtn sec" data-mw="review">أراجع الملخص الأول</button><button type="button" class="lybtn sec" data-mw="map">← خطواتي</button>';
 return h+'</div>'}
 function readyV(){var best=ST.map(function(s){return P.done[s.id]&&P.done[s.id].best?P.done[s.id].best:0}),avg=Math.round(best.reduce(function(a,b){return a+b},0)/ST.length);
-return'<div class="lyw"><div class="lyr">🎓</div><h2 style="text-align:center">إنت جاهز يا بطل</h2><div class="lysay">خلّصت كل خطوات ليالي القانون، وبمتوسط '+avg+'%. من غير ما نلف ولا ندور، اللي ذاكرته كفاية وزيادة. نام كويس، اشرب حاجة حلوة، ودخّل الامتحان وإنت هادي. إنت قدّها! 💙<br><br>ولو حابب تراجع أي خطوة تاني، افتحها من قايمة الخطوات في أي وقت.</div><button type="button" class="lybtn" data-lw="exit">🚪 اخرج من نظام الليالي</button><button type="button" class="lybtn sec" data-lw="map">← خطواتي</button></div>'}
+return'<div class="lyw"><div class="lyr">🎓</div><h2 style="text-align:center">إنت جاهز يا بطل</h2><div class="lysay">خلّصت كل خطوات ليالي الإدارة، وبمتوسط '+avg+'%. من غير ما نلف ولا ندور، اللي ذاكرته كفاية وزيادة. نام كويس، اشرب حاجة حلوة، ودخّل الامتحان وإنت هادي. إنت قدّها! 💙<br><br>ولو حابب تراجع أي خطوة تاني، افتحها من قايمة الخطوات في أي وقت.</div><button type="button" class="lybtn" data-mw="exit">🚪 اخرج من نظام الليالي</button><button type="button" class="lybtn sec" data-mw="map">← خطواتي</button></div>'}
 function R(){var b=B();if(!b)return;var h=S.v==="map"?mapV():S.v==="intro"?introV():S.v==="quiz"?quizV():S.v==="res"?resV():readyV();b.innerHTML=h;b.scrollTop=0}
 /* ---------- فتح وقفل ---------- */
-function open(){P.on=1;sv();var o=document.getElementById("lw");o.classList.add("open");document.body.style.overflow="hidden";S.v=curIdx()>=ST.length&&S.v==="ready"?"ready":"map";R()}
-function exit(){P.on=0;sv();document.getElementById("lw").classList.remove("open");document.body.style.overflow="";try{if(typeof route==="function")route(true)}catch(e){}}
-document.addEventListener("click",function(e){var t=e.target.closest("[data-lwopen]");if(t){e.preventDefault();open();return}
-var a=e.target.closest("#lw [data-lw]");if(!a)return;e.stopPropagation();var k=a.getAttribute("data-lw");
+function open(){P.on=1;sv();var o=document.getElementById("mw");o.classList.add("open");document.body.style.overflow="hidden";S.v=curIdx()>=ST.length&&S.v==="ready"?"ready":"map";R()}
+function exit(){P.on=0;sv();document.getElementById("mw").classList.remove("open");document.body.style.overflow="";try{if(typeof route==="function")route(true)}catch(e){}}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-mwopen]");if(t){e.preventDefault();open();return}
+var a=e.target.closest("#mw [data-mw]");if(!a)return;e.stopPropagation();var k=a.getAttribute("data-mw");
 if(k==="exit")return exit();
 if(k==="map"){S.v="map";return R()}
 if(k==="ready"){S.v="ready";return R()}
@@ -2650,13 +2652,13 @@ if(k==="pick"){if(S.pk!==null)return;var q=S.qs[S.i],ix=+a.getAttribute("data-i"
 if(k==="next"){S.i++;S.pk=null;if(S.i>=S.qs.length){var st2=ST[S.st],ok=S.sc/S.qs.length>=st2.pass,pc=Math.round(S.sc/S.qs.length*100);
 if(ok){var prev=P.done[st2.id];P.done[st2.id]={best:Math.max(pc,prev&&prev.best||0)};sv()}S.v="res"}return R()}
 },true);
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("lw").classList.contains("open")){e.stopImmediatePropagation();e.preventDefault()}},true);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.getElementById("mw").classList.contains("open")){e.stopImmediatePropagation();e.preventDefault()}},true);
 /* ---------- كارت على الصفحة الرئيسية ---------- */
 function card(){var c=curIdx(),n=Object.keys(P.done).length;
-return'<button type="button" class="lycard" data-lwopen="1"><b>🌙 نظام ليالي امتحان القانون</b><small>مراجعة القانون كلها: ملخص سريع وبعده أسئلة، وبيقفل كل حاجة ويركّز معاك إنت وبس لحد ما تبقى جاهز للامتحان.</small><span class="lyp">'+(c>=ST.length?"✅ خلصت وجاهز":n?"كمّل من الخطوة "+(c+1)+" من "+ST.length:"ابدأ دلوقتي")+'</span></button>'}
+return'<button type="button" class="lycard" data-mwopen="1"><b>🌙 نظام ليالي امتحان الإدارة</b><small>مراجعة الإدارة كلها: ملخص سريع وبعده أسئلة، وبيقفل كل حاجة ويركّز معاك إنت وبس لحد ما تبقى جاهز للامتحان.</small><span class="lyp">'+(c>=ST.length?"✅ خلصت وجاهز":n?"كمّل من الخطوة "+(c+1)+" من "+ST.length:"ابدأ دلوقتي")+'</span></button>'}
 var _home=window.home;
 if(typeof _home==="function")window.home=home=function(){_home();try{var v=document.getElementById("view"),qq=document.getElementById("q");if(v&&!(qq&&qq.value.trim()))v.insertAdjacentHTML("afterbegin",card())}catch(e){}};
-window.lawNightsOpen=open;
+window.mgtNightsOpen=open;
 if(P.on){try{open()}catch(e){}}
 try{if(typeof route==="function")route(true)}catch(e){}
 })();
